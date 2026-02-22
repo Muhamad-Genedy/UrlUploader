@@ -1,0 +1,24 @@
+services:
+  url-uploader-bot:
+    build: .
+    container_name: url-uploader-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - DOWNLOAD_DIR=/tmp/downloads
+    tmpfs:
+      - /tmp/downloads:size=4G
+    deploy:
+      resources:
+        limits:
+          cpus: "1.5"
+          memory: 1G
+        reservations:
+          cpus: "0.25"
+          memory: 256M
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
